@@ -32,15 +32,20 @@ public class FileEncryptor {
 	
 	String s = "";
 	static ArrayList<String> list = new ArrayList<String>();
+	static String k = "0";
 	
 	
 	public static void main(String[] args) {
 		FileEncryptor obj = new FileEncryptor();
 		s = JOptionPane.showInputDialog(null, "enter file URL");
-	//	JOptionPane.showInputDialog(null, "enter key");
+	k =	JOptionPane.showInputDialog(null, "enter key");
 		JOptionPane.showMessageDialog(null, "encrypting...");
+		
 		readfile(list);
-		System.out.println(list.toString());
+//		for(String lis : list) {
+//			System.out.println(lis);
+//		}
+		
 		filemaker(list);
 		
 		
@@ -48,13 +53,15 @@ public class FileEncryptor {
 	
 	static void filemaker(ArrayList<String> txt) {
 		try {
+		//	System.out.println(s);
 			FileWriter fw = new FileWriter(s, false);
 
 			for (int i = 0; i < txt.size(); i++) {
-				fw.write(txt.get(i) + '\n');
+				fw.write(encrypt(txt.get(i)  )+ '\n');
+		//		System.out.println(txt.get(i));
 					System.out.println("written successfully");
 			}
-
+			fw.write(k+ '\n');
 		
 
 			fw.close();
@@ -65,15 +72,19 @@ public class FileEncryptor {
 	
 	static void readfile(ArrayList<String> txt) {
 	try {
+		///src/_02_File_Encrypt_Decrypt/encryptedfile.txt
 		BufferedReader br = new BufferedReader(new FileReader(s));
 
-		String line = br.readLine();
-		txt.add(line);
+		String line =  br.readLine();
+		
 		while (line != null) {
 			
-			System.out.println(line);
+		//	System.out.println(line +" readfile method");
+			txt.add(line);
 			line = br.readLine();
+			
 		}
+	
 
 			br.close();
 		} catch (FileNotFoundException e1) {
@@ -84,6 +95,25 @@ public class FileEncryptor {
 			e.printStackTrace();
 		}
 	
+	}
+	
+	static String encrypt(String e) {
+		 int key = Integer.parseInt(k);
+		System.out.println(key);
+		System.out.println(e+" before");
+		StringBuilder b = new StringBuilder(e);
+		for( int i = 0; i < key; i++) {
+		
+		char s1 = b.charAt(0);
+		b.deleteCharAt(0);
+		b.append(s1);
+		
+		//	System.out.println(b.toString());
+		}
+	
+		System.out.println(b.toString()+" after");
+		
+		return b.toString();
 	}
 
 	
