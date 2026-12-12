@@ -38,7 +38,7 @@ public class FileDecryptor {
 		FileEncryptor obj = new FileEncryptor();
 		s = JOptionPane.showInputDialog(null, "enter file URL");
 	k =	JOptionPane.showInputDialog(null, "enter key");
-		JOptionPane.showMessageDialog(null, "encrypting...");
+		JOptionPane.showMessageDialog(null, "decrypting...");
 		
 		readfile(list);
 //		for(String lis : list) {
@@ -60,7 +60,7 @@ public class FileDecryptor {
 		//		System.out.println(txt.get(i));
 					System.out.println("written successfully");
 			}
-			fw.write(k+ '\n');
+			//fw.write(k+ '\n');
 		
 
 			fw.close();
@@ -103,11 +103,11 @@ public class FileDecryptor {
 		StringBuilder b = new StringBuilder(e);
 		for( int i = 0; i < key; i++) {
 		
-		char s1 = b.charAt(0);
-		b.deleteCharAt(0);
-		b.append(s1);
+		char s1 = b.charAt(e.length()-1);
+		b.deleteCharAt(b.length()-1);
+		b.insert(0, s1);
 		
-		//	System.out.println(b.toString());
+			System.out.println(b.toString());
 		}
 	
 		System.out.println(b.toString()+" after");
